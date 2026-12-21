@@ -3,8 +3,8 @@
 **Institution:** Blockchain Centre of Excellence, Bansal Group of Institutes (BGI), Indore  
 **Instructor:** Ravindra Kumar Nayak  
 **Project Title:** Campus Loyalty Token (`CLT`) — Shared Fixed-Supply ERC-20 Loyalty Prototype  
-**Repository:** https://github.com/PreetamPatidar/Blockchain_Project  
-**Live Website (Vercel):** `[Insert Vercel URL after deployment]`  
+**Repository:** https://github.com/PreetamPatidar/blockchainproject  
+**Live Website (Vercel):** (https://blockchainprojectdeploy.vercel.app/)  
 **Sepolia Contract Address:** `0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD`  
 **Sepolia Explorer Link:** https://sepolia.etherscan.io/address/0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD  
 **Sepolia Deploy Tx:** https://sepolia.etherscan.io/tx/0x22a49ef2b56108b9a2714326f5e0ef23259db9aa5087c9e12a653280a90d5c81 (Block `#12382745`, Gas `3,530,613`, Fee `0.003530612992938774 ETH`)
