@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1120" height="680" rx="22" fill="#fdf9f8"/>
+
+  <!-- Title -->
+  <text x="36" y="44" fill="#24101f" font-size="22" font-weight="700">Original UI Wireframe — Desktop &amp; Mobile Responsive Layout</text>
+  <text x="36" y="66" fill="#6c5365" font-size="13">Palette: Coral (#F25F5C) • Deep Plum (#33172C) • Clean White (#FFFFFF)  |  Nav: Reward catalog • Wallet • Redemption preview • Delegated budget</text>
+
+  <!-- Desktop Browser Frame -->
+  <rect x="36" y="88" width="760" height="556" rx="16" fill="#ffffff" stroke="#d9c3d2" stroke-width="2"/>
+  <rect x="36" y="88" width="760" height="32" rx="16" fill="#f3e9f0"/>
+  <rect x="36" y="106" width="760" height="14" fill="#f3e9f0"/>
+  <circle cx="56" cy="104" r="5" fill="#f25f5c"/>
+  <circle cx="72" cy="104" r="5" fill="#f5b841"/>
+  <circle cx="88" cy="104" r="5" fill="#16a36b"/>
+  <rect x="120" y="96" width="380" height="16" rx="8" fill="#ffffff"/>
+  <text x="310" y="108" fill="#6c5365" font-size="9.5" text-anchor="middle">https://campus-loyalty-token.vercel.app</text>
+
+  <!-- Top Navbar -->
+  <rect x="52" y="130" width="728" height="44" rx="10" fill="#ffffff" stroke="#eadce5"/>
+  <rect x="64" y="140" width="26" height="24" rx="6" fill="#f25f5c"/>
+  <text x="77" y="156" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">CLT</text>
+  <text x="98" y="156" fill="#24101f" font-size="10.5" font-weight="700">Campus Loyalty</text>
+  <rect x="205" y="139" width="340" height="26" rx="13" fill="#faf5f8" stroke="#eadce5"/>
+  <rect x="210" y="143" width="84" height="18" rx="9" fill="#33172c"/>
+  <text x="252" y="155" fill="#fff" font-size="8.5" font-weight="600" text-anchor="middle">Reward catalog</text>
+  <text x="320" y="155" fill="#46213d" font-size="8.5" text-anchor="middle">Wallet</text>
+  <text x="392" y="155" fill="#46213d" font-size="8.5" text-anchor="middle">Redemption preview</text>
+  <text x="492" y="155" fill="#46213d" font-size="8.5" text-anchor="middle">Delegated budget</text>
+  <rect x="562" y="141" width="94" height="22" rx="11" fill="#eaf9f2"/>
+  <text x="609" y="155" fill="#12704a" font-size="8.5" font-weight="700" text-anchor="middle">● Sepolia / 31337</text>
+  <rect x="664" y="140" width="104" height="24" rx="12" fill="#f25f5c"/>
+  <text x="716" y="155" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Connect Wallet</text>
+
+  <!-- Hero Summary -->
+  <rect x="52" y="184" width="728" height="86" rx="14" fill="#33172c"/>
+  <text x="72" y="208" fill="#ff7a75" font-size="8.5" font-weight="700">BGI INDORE • GROUP 10</text>
+  <text x="72" y="228" fill="#ffffff" font-size="14" font-weight="700">Shared Campus Loyalty Ledger</text>
+  <text x="72" y="246" fill="#d9c3d2" font-size="9">Fixed supply ERC-20 • Test-only prototype • Zero backend</text>
+  <rect x="466" y="196" width="298" height="32" rx="8" fill="#f25f5c"/>
+  <text x="480" y="216" fill="#fff" font-size="10" font-weight="700">Connected Balance: 100 CLT</text>
+  <rect x="466" y="234" width="144" height="26" rx="7" fill="rgba(255,255,255,0.14)"/>
+  <text x="538" y="250" fill="#fff" font-size="8.5" text-anchor="middle">CLT • 18 decimals</text>
+  <rect x="620" y="234" width="144" height="26" rx="7" fill="rgba(255,255,255,0.14)"/>
+  <text x="692" y="250" fill="#fff" font-size="8.5" text-anchor="middle">Supply: 1,000,000</text>
+
+  <!-- Reward Catalog Tiles -->
+  <text x="56" y="292" fill="#24101f" font-size="11" font-weight="700">1. Reward Catalog (3 Fictional Offers)</text>
+  <rect x="52" y="300" width="232" height="92" rx="12" fill="#fff" stroke="#eadce5"/>
+  <text x="70" y="324" fill="#24101f" font-size="11" font-weight="700">Coffee Voucher</text>
+  <rect x="218" y="310" width="54" height="20" rx="10" fill="#33172c"/>
+  <text x="245" y="323" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">5 CLT</text>
+  <text x="70" y="344" fill="#6c5365" font-size="8.5">Refreshment Perk (interface-only)</text>
+  <rect x="68" y="358" width="200" height="24" rx="12" fill="#f25f5c"/>
+  <text x="168" y="373" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Select &amp; Preview</text>
+
+  <rect x="300" y="300" width="232" height="92" rx="12" fill="#fff6f5" stroke="#f25f5c" stroke-width="2"/>
+  <text x="318" y="324" fill="#24101f" font-size="11" font-weight="700">Library Print Bundle</text>
+  <rect x="464" y="310" width="56" height="20" rx="10" fill="#f25f5c"/>
+  <text x="492" y="323" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">10 CLT</text>
+  <text x="318" y="344" fill="#6c5365" font-size="8.5">Academic Utility (Selected tile)</text>
+  <rect x="316" y="358" width="200" height="24" rx="12" fill="#33172c"/>
+  <text x="416" y="373" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Selected — View Preview</text>
+
+  <rect x="548" y="300" width="232" height="92" rx="12" fill="#fff" stroke="#eadce5"/>
+  <text x="566" y="324" fill="#24101f" font-size="11" font-weight="700">Tech Workshop Pass</text>
+  <rect x="712" y="310" width="56" height="20" rx="10" fill="#33172c"/>
+  <text x="740" y="323" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">20 CLT</text>
+  <text x="566" y="344" fill="#6c5365" font-size="8.5">Event Access (interface-only)</text>
+  <rect x="564" y="358" width="200" height="24" rx="12" fill="#f25f5c"/>
+  <text x="664" y="373" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Select &amp; Preview</text>
+
+  <!-- Redemption Preview + Wallet Row -->
+  <text x="56" y="414" fill="#24101f" font-size="11" font-weight="700">2. Redemption Preview &amp; 3. Wallet Dashboard</text>
+  <rect x="52" y="422" width="356" height="106" rx="12" fill="#fff" stroke="#f25f5c" stroke-width="1.5"/>
+  <text x="68" y="442" fill="#24101f" font-size="10.5" font-weight="700">Redemption Summary — 10 CLT</text>
+  <text x="68" y="458" fill="#6c5365" font-size="8.5">From: Participant (0x7099…79C8)   |   To: Service (0x90F7…b906)</text>
+  <text x="68" y="474" fill="#12704a" font-size="8.5" font-weight="700">Current: 100 CLT  -&gt;  Projected After: 90 CLT</text>
+  <rect x="68" y="488" width="146" height="26" rx="13" fill="#f25f5c"/>
+  <text x="141" y="504" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Confirm Redemption</text>
+  <rect x="224" y="488" width="168" height="26" rx="13" fill="#fff" stroke="#d9c3d2"/>
+  <text x="308" y="504" fill="#33172c" font-size="8.5" font-weight="600" text-anchor="middle">Cancel (No Transaction)</text>
+
+  <rect x="424" y="422" width="356" height="106" rx="12" fill="#fff" stroke="#eadce5"/>
+  <text x="440" y="442" fill="#24101f" font-size="10.5" font-weight="700">Wallet: Direct Transfer &amp; Balance Lookup</text>
+  <rect x="440" y="452" width="160" height="22" rx="6" fill="#faf5f8" stroke="#d9c3d2"/>
+  <text x="448" y="466" fill="#6c5365" font-size="8">Recipient 0x...</text>
+  <rect x="608" y="452" width="76" height="22" rx="6" fill="#faf5f8" stroke="#d9c3d2"/>
+  <text x="616" y="466" fill="#6c5365" font-size="8">Amount</text>
+  <rect x="692" y="452" width="72" height="22" rx="11" fill="#f25f5c"/>
+  <text x="728" y="466" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">Send</text>
+  <rect x="440" y="486" width="244" height="24" rx="6" fill="#faf5f8" stroke="#d9c3d2"/>
+  <text x="448" y="501" fill="#6c5365" font-size="8">Lookup balance by any address 0x...</text>
+  <rect x="692" y="486" width="72" height="24" rx="11" fill="#33172c"/>
+  <text x="728" y="501" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">Check</text>
+
+  <!-- Delegated Budget + History -->
+  <text x="56" y="549" fill="#24101f" font-size="11" font-weight="700">4. Delegated Budget &amp; Session Transaction History</text>
+  <rect x="52" y="557" width="234" height="68" rx="10" fill="#faf5f8" stroke="#eadce5"/>
+  <text x="169" y="582" fill="#24101f" font-size="9.5" font-weight="700" text-anchor="middle">Approve / Revoke</text>
+  <text x="169" y="600" fill="#6c5365" font-size="8" text-anchor="middle">approve(spender, amt | 0)</text>
+
+  <rect x="299" y="557" width="234" height="68" rx="10" fill="#faf5f8" stroke="#eadce5"/>
+  <text x="416" y="582" fill="#24101f" font-size="9.5" font-weight="700" text-anchor="middle">Allowance Lookup</text>
+  <text x="416" y="600" fill="#6c5365" font-size="8" text-anchor="middle">allowance(owner, spender)</text>
+
+  <rect x="546" y="557" width="234" height="68" rx="10" fill="#faf5f8" stroke="#eadce5"/>
+  <text x="663" y="582" fill="#24101f" font-size="9.5" font-weight="700" text-anchor="middle">Delegated Transfer</text>
+  <text x="663" y="600" fill="#6c5365" font-size="8" text-anchor="middle">transferFrom(A, C, 30)</text>
+
+  <!-- Mobile Phone Frame (375px responsive) -->
+  <rect x="836" y="88" width="248" height="556" rx="30" fill="#24101f"/>
+  <rect x="848" y="106" width="224" height="520" rx="22" fill="#fdf9f8"/>
+  <rect x="928" y="114" width="64" height="6" rx="3" fill="#33172c"/>
+
+  <text x="960" y="142" fill="#24101f" font-size="11" font-weight="700" text-anchor="middle">Mobile (375px)</text>
+  <rect x="862" y="152" width="196" height="32" rx="9" fill="#fff" stroke="#eadce5"/>
+  <rect x="870" y="158" width="84" height="20" rx="10" fill="#f25f5c"/>
+  <text x="912" y="171" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">Connect</text>
+  <rect x="962" y="158" width="88" height="20" rx="10" fill="#eaf9f2"/>
+  <text x="1006" y="171" fill="#12704a" font-size="8" font-weight="700" text-anchor="middle">● Sepolia</text>
+
+  <rect x="862" y="194" width="196" height="26" rx="13" fill="#faf5f8" stroke="#eadce5"/>
+  <text x="960" y="210" fill="#33172c" font-size="7.5" font-weight="600" text-anchor="middle">Catalog  •  Wallet  •  Preview  •  Budget</text>
+
+  <rect x="862" y="230" width="196" height="72" rx="12" fill="#33172c"/>
+  <text x="876" y="252" fill="#ff7a75" font-size="8" font-weight="700">BALANCE</text>
+  <text x="876" y="274" fill="#fff" font-size="17" font-weight="800">100 CLT</text>
+  <text x="876" y="292" fill="#d9c3d2" font-size="8">Supply: 1,000,000 CLT</text>
+
+  <rect x="862" y="314" width="196" height="68" rx="12" fill="#fff" stroke="#f25f5c" stroke-width="1.5"/>
+  <text x="876" y="336" fill="#24101f" font-size="10" font-weight="700">Print Bundle — 10 CLT</text>
+  <rect x="876" y="346" width="168" height="24" rx="12" fill="#f25f5c"/>
+  <text x="960" y="361" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">Select &amp; Preview</text>
+
+  <rect x="862" y="392" width="196" height="86" rx="12" fill="#fff" stroke="#eadce5"/>
+  <text x="876" y="414" fill="#24101f" font-size="9.5" font-weight="700">Redemption Preview</text>
+  <text x="876" y="430" fill="#12704a" font-size="8">After: 90 CLT (0x90F7…)</text>
+  <rect x="876" y="440" width="80" height="24" rx="12" fill="#f25f5c"/>
+  <text x="916" y="455" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">Confirm</text>
+  <rect x="964" y="440" width="80" height="24" rx="12" fill="#fff" stroke="#d9c3d2"/>
+  <text x="1004" y="455" fill="#33172c" font-size="8" font-weight="600" text-anchor="middle">Cancel</text>
+
+  <rect x="862" y="490" width="196" height="58" rx="12" fill="#fff" stroke="#eadce5"/>
+  <text x="960" y="516" fill="#24101f" font-size="9.5" font-weight="700" text-anchor="middle">Wallet &amp; Delegated Forms</text>
+  <text x="960" y="532" fill="#6c5365" font-size="7.5" text-anchor="middle">Stacked 1-column cards</text>
+
+  <rect x="862" y="558" width="196" height="50" rx="12" fill="#faf5f8" stroke="#eadce5"/>
+  <text x="960" y="581" fill="#33172c" font-size="9" font-weight="700" text-anchor="middle">History Table (scroll-x)</text>
+  <text x="960" y="596" fill="#6c5365" font-size="7.5" text-anchor="middle">Status • Gas • Tx Hash</text>
+
+  <!-- Color Swatches Legend -->
+  <text x="36" y="666" fill="#6c5365" font-size="10.5" font-weight="600">Assigned Color Tokens:</text>
+  <rect x="176" y="655" width="16" height="14" rx="4" fill="#f25f5c"/>
+  <text x="198" y="666" fill="#24101f" font-size="10.5">Coral #F25F5C</text>
+  <rect x="298" y="655" width="16" height="14" rx="4" fill="#33172c"/>
+  <text x="320" y="666" fill="#24101f" font-size="10.5">Deep Plum #33172C</text>
+  <rect x="444" y="655" width="16" height="14" rx="4" fill="#ffffff" stroke="#d9c3d2"/>
+  <text x="466" y="666" fill="#24101f" font-size="10.5">White #FFFFFF</text>
+</svg>
