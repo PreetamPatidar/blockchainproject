@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Loyalty Token (CLT) — Group 10 Prototype</title>
+  <meta
+    name="description"
+    content="Educational ERC-20 prototype for Campus Loyalty Token (CLT): reward catalog, wallet dashboard, redemption preview, and delegated budget management."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#catalog" class="brand" aria-label="Campus Loyalty Token Home">
+          <span class="brand-mark" aria-hidden="true">CLT</span>
+          <span class="brand-copy">
+            <span class="brand-title">Campus Loyalty</span>
+            <span class="brand-subtitle">Group 10 • ERC-20 Prototype</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#catalog" class="nav-link active" data-section="catalog">Reward catalog</a>
+          <a href="#wallet" class="nav-link" data-section="wallet">Wallet</a>
+          <a href="#redemption" class="nav-link" data-section="redemption">Redemption preview</a>
+          <a href="#delegated" class="nav-link" data-section="delegated">Delegated budget</a>
+        </nav>
+
+        <div class="header-actions">
+          <span id="networkBadge" class="badge badge-neutral" title="Active Ethereum network">
+            <span class="badge-dot"></span>
+            <span id="networkLabel">Not connected</span>
+          </span>
+          <button id="connectWalletBtn" class="btn btn-primary" type="button">
+            Connect Wallet
+          </button>
+          <button id="disconnectWalletBtn" class="btn btn-ghost hidden" type="button">
+            Disconnect
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Prototype Notice Banner -->
+    <div class="notice-strip" role="note">
+      <div class="container notice-inner">
+        <span class="notice-pill">Test-Only Prototype</span>
+        <span>
+          Fictional educational ledger running on Hardhat Local (31337) or Ethereum Sepolia (11155111).
+          No real money, personal data, or offline eligibility verification.
+        </span>
+      </div>
+    </div>
+
+    <!-- Dynamic Status / Alert Banner (wrong network, stale contract, missing MetaMask, etc.) -->
+    <div class="container">
+      <div id="globalAlert" class="alert hidden" role="alert">
+        <div class="alert-content">
+          <strong id="globalAlertTitle">Notice</strong>
+          <p id="globalAlertMessage"></p>
+        </div>
+        <div id="globalAlertActions" class="alert-actions"></div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <!-- Compact Hero Summary Card -->
+      <section class="hero-card" aria-label="Token overview">
+        <div class="hero-text">
+          <p class="eyebrow">BGI Indore • Blockchain Centre of Excellence</p>
+          <h1>One shared ledger for campus loyalty credits.</h1>
+          <p class="hero-lead">
+            Inspect live fixed-supply balances, redeem fictional offers with preview confirmation,
+            and exercise limited delegated spending through an OpenZeppelin ERC-20 smart contract.
+          </p>
+          <div class="hero-meta-row">
+            <span class="chip"><strong>Contract:</strong> <span id="heroContractAddr">Not deployed on active network</span></span>
+            <span class="chip"><strong>Chain ID:</strong> <span id="heroChainId">—</span></span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box stat-highlight">
+            <span class="stat-label">Connected Balance</span>
+            <span class="stat-value" id="connectedBalanceDisplay">—</span>
+            <span class="stat-sub" id="connectedAddrShort">Connect MetaMask to view</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Token Metadata</span>
+            <span class="stat-value stat-value-sm" id="tokenNameDisplay">Campus Loyalty Token</span>
+            <span class="stat-sub" id="tokenSymbolDisplay">Symbol: CLT • 18 decimals</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Fixed Total Supply</span>
+            <span class="stat-value stat-value-sm" id="totalSupplyDisplay">—</span>
+            <span class="stat-sub">Immutable • minted once</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Transaction Feedback Toast/Panel -->
+      <section id="txStatusCard" class="tx-banner hidden" aria-live="polite">
+        <div class="tx-banner-head">
+          <span id="txStateBadge" class="tx-pill tx-pending">Pending</span>
+          <strong id="txStatusTitle">Waiting for wallet confirmation…</strong>
+          <button id="closeTxBannerBtn" class="icon-close" type="button" aria-label="Dismiss status">×</button>
+        </div>
+        <p id="txStatusMessage" class="tx-message"></p>
+        <div id="txStatusMeta" class="tx-meta hidden"></div>
+      </section>
+
+      <!-- Section 1: Reward Catalog -->
+      <section id="catalog" class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Group 10 Feature</p>
+            <h2>Reward Catalog</h2>
+            <p class="section-desc">
+              Select a fictional campus offer to preview the service test wallet and exact CLT transfer before confirming.
+            </p>
+          </div>
+          <div class="service-wallet-chip">
+            <span class="mini-label">Designated Service Wallet</span>
+            <code id="catalogServiceWallet">Not configured</code>
+          </div>
+        </div>
+
+        <div id="rewardGrid" class="reward-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- Section 2: Redemption Preview -->
+      <section id="redemption" class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Preview &amp; Confirm</p>
+            <h2>Redemption Preview</h2>
+            <p class="section-desc">
+              Review the exact recipient and amount before signing. Cancelling never sends a blockchain transaction.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card card-accent-top">
+            <div class="card-head">
+              <h3>Selected Offer Summary</h3>
+              <span id="previewStateTag" class="tag tag-neutral">No offer selected</span>
+            </div>
+
+            <div id="emptyRedemptionState" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">🎟️</div>
+              <p>Pick any offer (<strong>5</strong>, <strong>10</strong>, or <strong>20 CLT</strong>) from the Reward catalog above to preview the redemption transaction.</p>
+              <a href="#catalog" class="btn btn-secondary">Browse Reward Catalog</a>
+            </div>
+
+            <div id="activeRedemptionSummary" class="hidden">
+              <div class="summary-offer-banner">
+                <div>
+                  <span class="summary-category" id="previewOfferCategory">Campus Offer</span>
+                  <h4 id="previewOfferTitle">—</h4>
+                  <p id="previewOfferNote" class="muted"></p>
+                </div>
+                <div class="summary-price">
+                  <span id="previewOfferPrice">0</span>
+                  <small>CLT</small>
+                </div>
+              </div>
+
+              <dl class="detail-list">
+                <div>
+                  <dt>From (Participant)</dt>
+                  <dd><code id="previewFromAddr">—</code></dd>
+                </div>
+                <div>
+                  <dt>To (Service Test Wallet)</dt>
+                  <dd><code id="previewToAddr">—</code></dd>
+                </div>
+                <div>
+                  <dt>Current Balance</dt>
+                  <dd id="previewCurrentBal">—</dd>
+                </div>
+                <div>
+                  <dt>Projected Balance After</dt>
+                  <dd id="previewProjectedBal">—</dd>
+                </div>
+              </dl>
+
+              <p class="hint-text">
+                Interface-only label: on-chain, this performs a standard ERC-20
+                <code>transfer(serviceWallet, amount)</code>. No real goods or delivery are involved.
+              </p>
+
+              <div class="btn-row">
+                <button id="confirmRedemptionBtn" class="btn btn-primary" type="button">
+                  Confirm Redemption
+                </button>
+                <button id="cancelRedemptionBtn" class="btn btn-outline" type="button">
+                  Cancel (No Transaction)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Service Wallet Balance</h3>
+              <button id="refreshBalancesBtn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+            </div>
+            <div class="service-balance-display">
+              <span class="stat-label">On-Chain Service Wallet Holdings</span>
+              <span id="serviceWalletBalance" class="service-bal-num">—</span>
+            </div>
+            <div class="form-group">
+              <label for="serviceWalletOverride">Custom Service Test Wallet (optional override)</label>
+              <div class="input-action-row">
+                <input
+                  id="serviceWalletOverride"
+                  type="text"
+                  placeholder="0x... public service test address"
+                  autocomplete="off"
+                />
+                <button id="applyServiceWalletBtn" class="btn btn-secondary btn-sm" type="button">
+                  Set
+                </button>
+              </div>
+              <small class="field-hint">
+                Defaults to the public address recorded during deployment. Changing this affects only your browser preview.
+              </small>
+            </div>
+            <div class="mini-note">
+              <strong>Demo tip:</strong> Fund a participant wallet with <code>100 CLT</code>, redeem the
+              <code>10 CLT</code> offer, and verify participant holds <code>90 CLT</code> while the service wallet gains <code>10 CLT</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Wallet Dashboard & Direct Transfer -->
+      <section id="wallet" class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Direct Token Controls</p>
+            <h2>Wallet Dashboard</h2>
+            <p class="section-desc">
+              Read live contract state, look up any public address balance, and transfer CLT directly.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Direct Transfer -->
+          <form id="transferForm" class="card" novalidate>
+            <div class="card-head">
+              <h3>Send CLT (Direct Transfer)</h3>
+              <span class="tag tag-coral">transfer()</span>
+            </div>
+            <div class="form-group">
+              <label for="transferTo">Recipient Public Address</label>
+              <input
+                id="transferTo"
+                type="text"
+                placeholder="0x..."
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="transferAmount">Amount (CLT)</label>
+              <input
+                id="transferAmount"
+                type="number"
+                step="any"
+                min="0"
+                placeholder="e.g. 100"
+                required
+              />
+              <small class="field-hint">Use whole or decimal CLT (up to 18 decimals). Example: Treasury sends 100 CLT to Delegate B.</small>
+            </div>
+            <button id="transferSubmitBtn" class="btn btn-primary btn-block" type="submit">
+              Send Transfer
+            </button>
+          </form>
+
+          <!-- Balance Lookup -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Balance Lookup</h3>
+              <span class="tag tag-plum">balanceOf()</span>
+            </div>
+            <form id="lookupBalanceForm" novalidate>
+              <div class="form-group">
+                <label for="lookupAddress">Wallet Address to Inspect</label>
+                <div class="input-action-row">
+                  <input
+                    id="lookupAddress"
+                    type="text"
+                    placeholder="0x... any public wallet address"
+                    autocomplete="off"
+                    required
+                  />
+                  <button id="lookupBalanceBtn" class="btn btn-secondary" type="submit">
+                    Check
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="lookupBalanceResult" class="result-panel hidden">
+              <span class="mini-label">Independently Verified Balance</span>
+              <strong id="lookupBalanceValue">0 CLT</strong>
+              <code id="lookupBalanceAddr" class="small-code"></code>
+            </div>
+
+            <div class="divider"></div>
+            <div class="contract-read-grid">
+              <div>
+                <span class="mini-label">Contract Name</span>
+                <strong id="metaName">—</strong>
+              </div>
+              <div>
+                <span class="mini-label">Ticker</span>
+                <strong id="metaSymbol">—</strong>
+              </div>
+              <div>
+                <span class="mini-label">Decimals</span>
+                <strong id="metaDecimals">—</strong>
+              </div>
+              <div>
+                <span class="mini-label">Total Supply</span>
+                <strong id="metaSupply">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Delegated Budget (Approve, Allowance, TransferFrom, Revoke) -->
+      <section id="delegated" class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Limited Delegated Spending</p>
+            <h2>Delegated Budget</h2>
+            <p class="section-desc">
+              Grant, inspect, use, and revoke ERC-20 spending allowances between independent test wallets.
+            </p>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <!-- Approve / Revoke -->
+          <form id="approveForm" class="card" novalidate>
+            <div class="card-head">
+              <h3>Approve or Revoke</h3>
+              <span class="tag tag-coral">approve()</span>
+            </div>
+            <div class="form-group">
+              <label for="approveSpender">Spender / Delegate Address (B)</label>
+              <input id="approveSpender" type="text" placeholder="0x..." autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="approveAmount">Allowance Limit (CLT)</label>
+              <input id="approveAmount" type="number" step="any" min="0" placeholder="e.g. 50" required />
+              <small class="field-hint">Setting allowance to 0 revokes spending permission.</small>
+            </div>
+            <div class="btn-stack">
+              <button id="approveSubmitBtn" class="btn btn-primary btn-block" type="submit">
+                Approve Allowance
+              </button>
+              <button id="revokeBtn" class="btn btn-outline btn-block" type="button">
+                Revoke Allowance (Set to 0)
+              </button>
+            </div>
+          </form>
+
+          <!-- Allowance Lookup -->
+          <form id="allowanceLookupForm" class="card" novalidate>
+            <div class="card-head">
+              <h3>Allowance Lookup</h3>
+              <span class="tag tag-plum">allowance()</span>
+            </div>
+            <div class="form-group">
+              <label for="allowOwner">Owner / Treasury Address (A)</label>
+              <input id="allowOwner" type="text" placeholder="0x..." autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="allowSpender">Spender / Delegate Address (B)</label>
+              <input id="allowSpender" type="text" placeholder="0x..." autocomplete="off" required />
+            </div>
+            <button id="allowanceLookupBtn" class="btn btn-secondary btn-block" type="submit">
+              Check Allowance
+            </button>
+            <div id="allowanceResult" class="result-panel hidden">
+              <span class="mini-label">Remaining Allowance</span>
+              <strong id="allowanceResultValue">0 CLT</strong>
+              <span id="allowanceResultPair" class="muted small-text"></span>
+            </div>
+          </form>
+
+          <!-- Delegated Transfer (transferFrom) -->
+          <form id="transferFromForm" class="card" novalidate>
+            <div class="card-head">
+              <h3>Delegated Transfer</h3>
+              <span class="tag tag-coral">transferFrom()</span>
+            </div>
+            <div class="form-group">
+              <label for="tfOwner">From Owner Address (A)</label>
+              <input id="tfOwner" type="text" placeholder="0x..." autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="tfRecipient">To Recipient Address (C)</label>
+              <input id="tfRecipient" type="text" placeholder="0x..." autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="tfAmount">Amount (CLT)</label>
+              <input id="tfAmount" type="number" step="any" min="0" placeholder="e.g. 30" required />
+              <small class="field-hint">Connected wallet must be the approved spender (B).</small>
+            </div>
+            <button id="transferFromSubmitBtn" class="btn btn-primary btn-block" type="submit">
+              Execute Delegated Transfer
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Transaction History -->
+      <section id="history" class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Session Ledger Log</p>
+            <h2>Transaction History</h2>
+            <p class="section-desc">
+              Recent confirmed, pending, rejected, and cancelled actions recorded in this browser for the active chain.
+            </p>
+          </div>
+          <button id="clearHistoryBtn" class="btn btn-ghost btn-sm" type="button">Clear History</button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>Status</th>
+                  <th>Gas / Block</th>
+                  <th>Tx Hash / Link</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="6" class="empty-table-cell">No transactions recorded yet in this session.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Campus Loyalty Token (CLT)</strong> — Group 10 Major Project Prototype
+          <p class="muted small-text">
+            Bansal Group of Institutes, Indore • Educational test-only ERC-20 ledger. No backend or personal data collection.
+          </p>
+        </div>
+        <div class="footer-links">
+          <span class="chip chip-dark">ethers.js v6.13.5</span>
+          <span class="chip chip-dark">Solidity 0.8.20</span>
+          <span class="chip chip-dark">OpenZeppelin 5.2.0</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Exact pinned ethers.js v6.13.5 browser build -->
+  <script src="./vendor/ethers.umd.min.js"></script>
+  <!-- Public ABI & deployed contract configuration (generated by scripts/deploy.js) -->
+  <script src="./config/contract-config.js"></script>
+  <!-- Main application logic -->
+  <script src="./app.js"></script>
+</body>
+</html>
+

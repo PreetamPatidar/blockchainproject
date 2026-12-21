@@ -1,0 +1,30 @@
+{
+  "name": "campus-loyalty-token",
+  "version": "1.0.0",
+  "description": "Group 10 — Campus Loyalty Token (CLT): Fixed-supply ERC-20 token, Hardhat test suite, and responsive web application.",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:hardhat": "hardhat run scripts/deploy.js --network hardhat",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "demo:local": "hardhat run scripts/demo-local.js --network hardhat",
+    "demo:localhost": "hardhat run scripts/demo-local.js --network localhost",
+    "sync:vendor": "node scripts/sync-vendor.js",
+    "serve": "npx http-server frontend -p 5173 -c-1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.2.0",
+    "ethers": "6.13.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@nomicfoundation/hardhat-network-helpers": "1.0.12",
+    "chai": "4.5.0",
+    "dotenv": "16.4.7",
+    "hardhat": "2.26.3"
+  }
+}
