@@ -59,6 +59,7 @@
   const SERVICE_OVERRIDE_PREFIX = "clt_service_wallet_v1_";
 
   const state = {
+    ethereumProvider: null,
     provider: null,
     signer: null,
     readContract: null,
@@ -78,6 +79,50 @@
     isBusy: false,
     manuallyDisconnected: false
   };
+
+  // EIP-6963 multi-wallet discovery (ensures we pick MetaMask even if other wallets are installed)
+  const discoveredProviders = [];
+  window.addEventListener("eip6963:announceProvider", (event) => {
+    if (event.detail && event.detail.provider) {
+      discoveredProviders.push(event.detail);
+    }
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+  function getEthereumProvider() {
+    if (state.ethereumProvider) return state.ethereumProvider;
+
+    // 1. Prefer MetaMask from EIP-6963 discovery
+    const eipMetaMask = discoveredProviders.find((d) =>
+      /metamask/i.test(d.info?.rdns || "") || /metamask/i.test(d.info?.name || "")
+    );
+    if (eipMetaMask) {
+      state.ethereumProvider = eipMetaMask.provider;
+      return state.ethereumProvider;
+    }
+
+    // 2. If multiple legacy providers exist, prefer the one flagged isMetaMask (and not Brave/Coinbase hijack)
+    if (window.ethereum?.providers && Array.isArray(window.ethereum.providers)) {
+      const mm = window.ethereum.providers.find((p) => p.isMetaMask && !p.isBraveWallet && !p.isCoinbaseWallet)
+        || window.ethereum.providers.find((p) => p.isMetaMask)
+        || window.ethereum.providers[0];
+      if (mm) {
+        state.ethereumProvider = mm;
+        return mm;
+      }
+    }
+
+    // 3. Fallback to standard injected window.ethereum or first EIP-6963 provider
+    if (window.ethereum) {
+      state.ethereumProvider = window.ethereum;
+      return window.ethereum;
+    }
+    if (discoveredProviders.length > 0) {
+      state.ethereumProvider = discoveredProviders[0].provider;
+      return state.ethereumProvider;
+    }
+    return null;
+  }
 
   const el = {};
 
@@ -444,16 +489,20 @@
   }
 
   // ---------- Wallet & Contract Connection ----------
-  function ensureMetaMask() {
-    if (!window.ethereum) {
-      showAlert(
-        "danger",
-        "MetaMask Not Detected",
-        "Install the MetaMask browser extension to connect your wallet, switch networks, and sign CLT transactions."
-      );
-      return false;
+  function ensureMetaMask({ userInitiated = false } = {}) {
+    const eth = getEthereumProvider();
+    if (!eth) {
+      const isFileProtocol = window.location.protocol === "file:";
+      const msg = isFileProtocol
+        ? "MetaMask does not inject on file:// pages. Open http://127.0.0.1:5173 (local server) or your deployed Vercel HTTPS URL in Chrome/Edge."
+        : "Install or enable the MetaMask browser extension in this browser profile, refresh the page, and click Connect Wallet. (Incognito and editor preview panes block extensions by default.)";
+      showAlert("danger", "MetaMask Not Detected", msg);
+      if (userInitiated) {
+        showTxStatus("rejected", "Cannot Connect — MetaMask Not Detected", msg);
+      }
+      return null;
     }
-    return true;
+    return eth;
   }
 
   function updateNetworkBadge() {
@@ -476,18 +525,19 @@
   }
 
   async function switchNetwork(targetChainId) {
-    if (!ensureMetaMask()) return;
+    const eth = ensureMetaMask({ userInitiated: true });
+    if (!eth) return;
     const cfg = SUPPORTED_CHAINS[targetChainId];
     if (!cfg) return;
     try {
-      await window.ethereum.request({
+      await eth.request({
         method: "wallet_switchEthereumChain",
         params: [{ chainId: cfg.chainIdHex }]
       });
     } catch (err) {
       if (err.code === 4902) {
         try {
-          await window.ethereum.request({
+          await eth.request({
             method: "wallet_addEthereumChain",
             params: [
               {
@@ -538,16 +588,28 @@
   }
 
   async function syncConnectionState({ requestAccounts = false } = {}) {
-    if (!ensureMetaMask()) {
+    const eth = ensureMetaMask({ userInitiated: requestAccounts });
+    if (!eth) {
       resetTokenUI();
       return;
     }
 
+    if (requestAccounts) {
+      el.connectWalletBtn.disabled = true;
+      el.connectWalletBtn.textContent = "Connecting…";
+      showTxStatus(
+        "pending",
+        "Waiting for MetaMask Connection",
+        "If no popup appears, click the MetaMask fox icon in your browser toolbar and unlock/approve this site."
+      );
+    }
+
     try {
-      state.provider = new ethers.BrowserProvider(window.ethereum);
+      attachProviderListeners(eth);
+      state.provider = new ethers.BrowserProvider(eth);
       const accounts = requestAccounts
-        ? await window.ethereum.request({ method: "eth_requestAccounts" })
-        : await window.ethereum.request({ method: "eth_accounts" });
+        ? await eth.request({ method: "eth_requestAccounts" })
+        : await eth.request({ method: "eth_accounts" });
 
       if (!accounts || accounts.length === 0 || state.manuallyDisconnected) {
         state.account = null;
@@ -555,11 +617,16 @@
         state.writeContract = null;
         state.contractValid = false;
         el.connectWalletBtn.textContent = "Connect Wallet";
+        el.connectWalletBtn.disabled = false;
         el.disconnectWalletBtn.classList.add("hidden");
         updateNetworkBadge();
         resetTokenUI();
         renderHistory();
         return;
+      }
+
+      if (requestAccounts) {
+        el.txStatusCard.classList.add("hidden");
       }
 
       state.account = ethers.getAddress(accounts[0]);
@@ -568,6 +635,7 @@
       state.chainId = Number(network.chainId);
 
       el.connectWalletBtn.textContent = shortAddr(state.account);
+      el.connectWalletBtn.disabled = false;
       el.disconnectWalletBtn.classList.remove("hidden");
       el.heroChainId.textContent = String(state.chainId);
       el.connectedAddrShort.textContent = state.account;
@@ -637,10 +705,18 @@
       await refreshAllOnChainState();
       renderHistory();
     } catch (err) {
+      el.connectWalletBtn.textContent = state.account ? shortAddr(state.account) : "Connect Wallet";
+      el.connectWalletBtn.disabled = false;
       if (err.code === 4001) {
         showTxStatus("rejected", "Connection Rejected", "MetaMask connection request was declined.");
+      } else if (err.code === -32002) {
+        const msg = "A MetaMask connection request is already waiting. Click the MetaMask fox icon in your browser toolbar to approve or dismiss it.";
+        showAlert("warn", "Pending MetaMask Request", msg);
+        showTxStatus("pending", "Pending MetaMask Request", msg);
       } else {
-        showAlert("danger", "Connection Error", parseWalletError(err));
+        const msg = parseWalletError(err);
+        showAlert("danger", "Connection Error", msg);
+        showTxStatus("rejected", "Connection Error", msg);
       }
     }
   }
@@ -686,7 +762,7 @@
   }
 
   function ensureReadyForWrite() {
-    if (!window.ethereum) {
+    if (!getEthereumProvider()) {
       throw new Error("MetaMask is required to sign transactions.");
     }
     if (!state.account || !state.signer) {
@@ -1031,18 +1107,21 @@
       saveHistory([]);
       renderHistory();
     });
+  }
 
-    // MetaMask account & network change listeners
-    if (window.ethereum && window.ethereum.on) {
-      window.ethereum.on("accountsChanged", async (accounts) => {
-        state.manuallyDisconnected = !accounts || accounts.length === 0;
-        await syncConnectionState({ requestAccounts: false });
-      });
+  let providerListenersAttached = false;
+  function attachProviderListeners(eth) {
+    if (providerListenersAttached || !eth || !eth.on) return;
+    providerListenersAttached = true;
 
-      window.ethereum.on("chainChanged", async () => {
-        await syncConnectionState({ requestAccounts: false });
-      });
-    }
+    eth.on("accountsChanged", async (accounts) => {
+      state.manuallyDisconnected = !accounts || accounts.length === 0;
+      await syncConnectionState({ requestAccounts: false });
+    });
+
+    eth.on("chainChanged", async () => {
+      await syncConnectionState({ requestAccounts: false });
+    });
   }
 
   // ---------- Init ----------
