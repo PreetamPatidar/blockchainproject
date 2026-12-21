@@ -99,7 +99,7 @@
 ## Slide 14 — Deployment Links & Security Practices
 - **GitHub:** `https://github.com/PreetamPatidar/Blockchain_Project`
 - **Live Vercel App:** `[Insert Vercel URL]`
-- **Sepolia Contract (`11155111`):** `[Insert Address]` + Etherscan link
+- **Sepolia Contract (`11155111`):** `0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD` (Block `#12382745`, Tx `0x22a49ef2...90d5c81`) + Etherscan link
 - **Security Highlights:** `.env` gitignored · No keys/RPC secrets in repo or frontend · Vendored `ethers@6.13.5` · Bytecode staleness check (`getCode`).
 - **Visual:** Paste Sepolia Etherscan screenshot (or QR code to the live Vercel URL).
 
@@ -108,3 +108,4 @@
 - **Future Scope:** On-chain event indexer, `OfferRedeemed` catalog contract, CI test workflow, Etherscan verification.
 - **Team Contributions:** 1 bullet per member explaining what *they* built & will answer in viva.
 - **Conclusion:** Shared, auditable ERC-20 loyalty prototype completed with full testing, reproducible `README.md`, and live UI.
+

@@ -82,15 +82,22 @@ All figures below were captured directly from running `npm test`, `npm run deplo
 
 ---
 
-## 5. Sepolia Deployment Evidence (To Be Completed After Funding Test Wallet)
+## 5. Sepolia Deployment Evidence (Live Public Testnet)
 
 | Item | Value |
 | :--- | :--- |
 | Network | Ethereum Sepolia (`chainId: 11155111`) |
-| Contract Address | _Run `npm run deploy:sepolia` after adding `.env`_ |
-| Deploy Tx Hash | _Pending Sepolia deployment_ |
-| Etherscan Contract URL | _Pending Sepolia deployment_ |
-| Service Test Wallet | _Public test wallet address_ |
+| Contract Address | `0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD` |
+| Deployer (A) | `0xaBc23D295277849847BbC2924f4890E6a10f5E42` |
+| Deploy Tx Hash | `0x22a49ef2b56108b9a2714326f5e0ef23259db9aa5087c9e12a653280a90d5c81` |
+| Block Number | `12382745` |
+| Gas Used | `3,530,613` |
+| Gas Price (wei) | `999,999,998` |
+| Actual Fee (ETH) | `0.003530612992938774 ETH` |
+| Total Supply | `1,000,000 CLT` (`18` decimals) |
+| Service Test Wallet | `0xaBc23D295277849847BbC2924f4890E6a10f5E42` (can override in UI to a separate test address for redemption demos) |
+| Etherscan Contract URL | https://sepolia.etherscan.io/address/0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD |
+| Etherscan Deploy Tx URL | https://sepolia.etherscan.io/tx/0x22a49ef2b56108b9a2714326f5e0ef23259db9aa5087c9e12a653280a90d5c81 |
 | Live Vercel URL | _Pending Vercel import_ |
 | GitHub Repository URL | https://github.com/PreetamPatidar/Blockchain_Project.git |
 

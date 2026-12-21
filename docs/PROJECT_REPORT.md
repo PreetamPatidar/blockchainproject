@@ -5,8 +5,9 @@
 **Project Title:** Campus Loyalty Token (`CLT`) — Shared Fixed-Supply ERC-20 Loyalty Prototype  
 **Repository:** https://github.com/PreetamPatidar/Blockchain_Project  
 **Live Website (Vercel):** `[Insert Vercel URL after deployment]`  
-**Sepolia Contract Address:** `[Insert Sepolia contract address after deployment]`  
-**Sepolia Explorer Link:** `[Insert Etherscan URL after deployment]`
+**Sepolia Contract Address:** `0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD`  
+**Sepolia Explorer Link:** https://sepolia.etherscan.io/address/0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD  
+**Sepolia Deploy Tx:** https://sepolia.etherscan.io/tx/0x22a49ef2b56108b9a2714326f5e0ef23259db9aa5087c9e12a653280a90d5c81 (Block `#12382745`, Gas `3,530,613`, Fee `0.003530612992938774 ETH`)
 
 ### Team Details (Replace Placeholders Before Final Submission)
 | Name | Enrollment No. | Section | Primary Role |
@@ -175,3 +176,4 @@ Full transaction hashes are recorded in [`docs/EVIDENCE_LOG.md`](./EVIDENCE_LOG.
 ## 10. Conclusion
 
 Group 10 successfully designed, implemented, tested, and documented the **Campus Loyalty Token (`CLT`)** prototype. The solution strictly satisfies the fixed-supply ERC-20 specification, proves all required transfer and delegated-spending behaviors through 10 passing automated tests and full local acceptance receipts, and delivers an original coral-plum-white web interface featuring the 3-tier reward catalog with safe preview and cancellation.
+

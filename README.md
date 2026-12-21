@@ -202,10 +202,11 @@ Open: **http://127.0.0.1:5173**
 4. `scripts/deploy.js` prints the contract address, transaction hash, block number, gas used, actual ETH fee, and Etherscan links, and **adds** chain `11155111` to `frontend/config/contract-config.js` while keeping chain `31337` intact.
 5. Commit and push the updated **public** `frontend/config/` files (never `.env`!).
 
-### Current Deployment Links (Update After Sepolia & Vercel Launch)
+### Current Deployment Links
 - **Local Contract (`31337`):** `0x5FbDB2315678afecb367f032d93F642f64180aa3`
-- **Sepolia Contract (`11155111`):** _Pending Sepolia wallet/RPC funding_
-- **Sepolia Etherscan Link:** _Pending Sepolia deployment_
+- **Sepolia Contract (`11155111`):** `0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD`
+- **Sepolia Etherscan Contract:** https://sepolia.etherscan.io/address/0xAB89C419f5493CB077acf4B1c5D4bcaa7F99D5DD
+- **Sepolia Deploy Tx:** https://sepolia.etherscan.io/tx/0x22a49ef2b56108b9a2714326f5e0ef23259db9aa5087c9e12a653280a90d5c81
 - **Live Vercel URL:** _Pending Vercel import_
 - **GitHub Repository URL:** https://github.com/PreetamPatidar/Blockchain_Project.git
 
